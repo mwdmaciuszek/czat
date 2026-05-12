@@ -1,0 +1,53 @@
+:root {
+  --bg: #0f1020;
+  --card: rgba(255, 255, 255, 0.88);
+  --text: #141627;
+  --accent: #6d46ff;
+  --accent-2: #00b6d5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+.bg {
+  position: fixed; inset: 0;
+  background: radial-gradient(circle at 10% 10%, #6037f6, transparent 40%),
+    radial-gradient(circle at 90% 20%, #00b6d5, transparent 45%),
+    radial-gradient(circle at 50% 100%, #f44cc4, transparent 45%);
+  filter: blur(30px);
+  opacity: 0.65;
+}
+.app { position: relative; padding: 2rem; max-width: 1200px; margin: auto; }
+.card {
+  background: var(--card);
+  backdrop-filter: blur(9px);
+  border-radius: 20px;
+  padding: 1.2rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  margin-bottom: 1rem;
+}
+.hero h1 { margin: 0 0 0.2rem; }
+.grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.7rem; }
+input, select, textarea, button {
+  width: 100%; border: 0; border-radius: 12px; padding: 0.7rem;
+  margin-top: 0.35rem; font: inherit;
+}
+input, select, textarea { background: #f3f4fb; }
+button { cursor: pointer; font-weight: 700; }
+button.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: white; }
+button.danger { background: #ff5f72; color: white; width: auto; padding: 0.55rem 0.7rem; margin-top: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.sheet-row { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; }
+.ingredients-head { display: flex; justify-content: space-between; align-items: center; }
+.ingredients-head button { width: auto; }
+.ingredient-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.5rem; margin-bottom: 0.5rem; }
+.summary { text-align: right; margin: 0.8rem 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.8rem; }
+.mini-card { background: #fff; border-radius: 14px; padding: 0.9rem; border: 1px solid #eceef9; }
+.muted { color: #525679; font-size: 0.86rem; }
+ul { margin: 0.45rem 0 0; padding-left: 1.1rem; }

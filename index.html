@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfumiarz Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <main class="app">
+      <header class="hero card">
+        <h1>🧪 Perfumiarz Lab</h1>
+        <p>Twórz receptury perfum, zapisuj serie testowe i buduj własne archiwum.</p>
+        <div class="sheet-row">
+          <input id="sheetUrl" type="url" placeholder="URL arkusza Google (opcjonalnie)" />
+          <button id="loadSheetBtn">Wczytaj materiały</button>
+        </div>
+        <small id="materialsInfo">Ładowanie listy materiałów…</small>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Nowa formuła</h2>
+          <form id="formulaForm">
+            <div class="field-row">
+              <label>Nazwa formuły<input id="formulaName" required /></label>
+              <label>Partia / Batch<input id="formulaBatch" placeholder="np. B-2405" /></label>
+            </div>
+            <label>Notatki twórcy<textarea id="formulaNotes" rows="3"></textarea></label>
+
+            <div class="ingredients-head">
+              <h3>Składniki</h3>
+              <button type="button" id="addIngredientBtn">+ Dodaj składnik</button>
+            </div>
+            <div id="ingredientsList"></div>
+
+            <div class="summary">
+              <strong>Suma: <span id="totalAmount">0.00</span> g</strong>
+            </div>
+
+            <button class="primary" type="submit">Zapisz formułę</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Testy</h2>
+          <form id="testForm">
+            <label>Formuła
+              <select id="testFormula" required></select>
+            </label>
+            <div class="field-row">
+              <label>Data testu<input id="testDate" type="date" required /></label>
+              <label>Ocena (1–10)<input id="testScore" type="number" min="1" max="10" required /></label>
+            </div>
+            <label>Parametry
+              <input id="testParams" placeholder="np. 20% EDP, 2 tyg. maceracji" />
+            </label>
+            <label>Wnioski<textarea id="testNotes" rows="4" required></textarea></label>
+            <button class="primary" type="submit">Zapisz test</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Zapisane formuły</h2>
+        <div id="formulaCards" class="cards"></div>
+      </section>
+
+      <section class="card">
+        <h2>Dziennik testów</h2>
+        <div id="testCards" class="cards"></div>
+      </section>
+    </main>
+
+    <template id="ingredientTemplate">
+      <div class="ingredient-row">
+        <select class="ing-material"></select>
+        <input class="ing-code" placeholder="Nr materiału" readonly />
+        <input class="ing-amount" type="number" step="0.01" min="0" placeholder="g" required />
+        <button type="button" class="danger remove-ingredient">✕</button>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
